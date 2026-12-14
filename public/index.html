@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MailCraft AI - Email Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✉</span>
+            MailCraft <span>AI</span>
+        </div>
+
+        <div class="nav-right">
+            <span class="powered">AI POWERED</span>
+        </div>
+
+    </header>
+
+
+    <!-- Main Website Content -->
+
+    <main class="container">
+
+        <section class="hero">
+
+            <p class="small-heading">
+                YOUR PERSONAL AI EMAIL ASSISTANT
+            </p>
+
+            <h1>
+                Write better emails.<br>
+                <span>In seconds.</span>
+            </h1>
+
+            <p class="description">
+                Describe the email you want to write and
+                let AI create the perfect message for you.
+            </p>
+
+        </section>
+
+
+        <!-- Email Generator Form -->
+
+        <section class="generator-card">
+
+            <h2>Create Your Email</h2>
+
+            <p class="section-description">
+                Tell us what you want to communicate.
+            </p>
+
+
+            <form id="emailForm">
+
+                <!-- Email Type -->
+
+                <div class="form-group">
+
+                    <label for="emailType">
+                        Email Category
+                    </label>
+
+                    <select id="emailType" required>
+
+                        <option value="Business">
+                            Business Email
+                        </option>
+
+                        <option value="Corporate">
+                            Corporate Email
+                        </option>
+
+                        <option value="Friendly">
+                            Friendly Email
+                        </option>
+
+                        <option value="Academic">
+                            Academic Email
+                        </option>
+
+                        <option value="Job Application">
+                            Job Application
+                        </option>
+
+                        <option value="Apology">
+                            Apology Email
+                        </option>
+
+                        <option value="Complaint">
+                            Complaint Email
+                        </option>
+
+                        <option value="Thank You">
+                            Thank You Email
+                        </option>
+
+                        <option value="Follow Up">
+                            Follow-up Email
+                        </option>
+
+                        <option value="Custom">
+                            Other / Custom
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Recipient -->
+
+                <div class="form-group">
+
+                    <label for="recipient">
+                        Who is the email for?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recipient"
+                        placeholder="Example: My manager, a client..."
+                    >
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Describe the email you want
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="6"
+                        maxlength="2000"
+                        placeholder="Example: Write an email to my manager requesting three days of leave because of a family emergency..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Tone -->
+
+                <div class="form-group">
+
+                    <label for="tone">
+                        Choose Your Tone
+                    </label>
+
+                    <select id="tone">
+
+                        <option value="Professional">
+                            Professional
+                        </option>
+
+                        <option value="Formal">
+                            Formal
+                        </option>
+
+                        <option value="Friendly">
+                            Friendly
+                        </option>
+
+                        <option value="Polite">
+                            Polite
+                        </option>
+
+                        <option value="Persuasive">
+                            Persuasive
+                        </option>
+
+                        <option value="Casual">
+                            Casual
+                        </option>
+
+                        <option value="Confident">
+                            Confident
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Length -->
+
+                <div class="form-group">
+
+                    <label for="length">
+                        Email Length
+                    </label>
+
+                    <select id="length">
+
+                        <option value="Short">
+                            Short
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+
+                        <option value="Long">
+                            Long
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Generate Button -->
+
+                <button type="submit" id="generateBtn">
+
+                    <span id="buttonText">
+                        ✨ Generate My Email
+                    </span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Generated Email Section -->
+
+        <section class="result-card hidden" id="resultCard">
+
+            <div class="result-header">
+
+                <div>
+                    <h2>Your Generated Email</h2>
+
+                    <p>
+                        Your AI-written email is ready.
+                    </p>
+                </div>
+
+                <span class="success-badge">
+                    Generated
+                </span>
+
+            </div>
+
+
+            <div class="email-subject">
+
+                <strong>Subject:</strong>
+
+                <span id="emailSubject"></span>
+
+            </div>
+
+
+            <div class="email-content" id="emailContent"></div>
+
+
+            <div class="result-buttons">
+
+                <button type="button"
+                        id="copyBtn"
+                        class="secondary-btn">
+
+                    Copy Email
+
+                </button>
+
+                <button type="button"
+                        id="regenerateBtn"
+                        class="secondary-btn">
+
+                    Regenerate
+
+                </button>
+
+                <button type="button"
+                        id="clearBtn"
+                        class="clear-btn">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Error Message -->
+
+        <p id="errorMessage" class="error-message"></p>
+
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 MailCraft AI.
+            Created to make writing easier.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
